@@ -44,12 +44,22 @@ public abstract class Sprite {
     }
 
     public Zone[] getZones(){
-        return new Zone[]{
-                new Zone(
-                        new Point(x, y),
-                        new Point(x + largeur, y),
-                        new Point(x, y + largeur),
-                        new Point(x + largeur, y + largeur))};
+        //separe le corp et le bec
+        Zone corps = new Zone(
+            new Point(x, y),
+            new Point(x + largeur, y),
+            new Point(x, y + largeur),
+            new Point(x + largeur, y + largeur)
+        );
+        //zone bec
+        Zone bec = new Zone(
+            new Point(x + largeur, y + largeur/3),
+            new Point(x + largeur + 20, y + largeur/3),
+            new Point(x + largeur, y + 2*largeur/3),
+            new Point(x + largeur + 20, y + 2* largeur/3)
+        );
+    
+        return new Zone[]{corps,bec};
     }
 
 

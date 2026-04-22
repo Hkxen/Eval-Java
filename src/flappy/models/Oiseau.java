@@ -24,6 +24,11 @@ public class Oiseau extends Sprite{
     public void dessiner(Graphics2D dessin){
         dessin.setColor(Color.red);
         dessin.fillOval(x,y, largeur, largeur);
+        // bec
+        int[] becX = {x + largeur, x + largeur, x + largeur + 20};
+        int[] becY = {y + largeur / 3, y + 2 * largeur / 3, y + largeur / 2 };
+        dessin.setColor(Color.ORANGE);
+        dessin.fillPolygon(becX, becY, 3);
     }
 
 
