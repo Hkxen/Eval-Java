@@ -112,6 +112,9 @@ public class Principal extends Canvas implements KeyListener {
 
                 //---- bonus ----
 
+                //texte pour le bonus
+                private ArrayList<PopupTexte> listePopups = new ArrayList<>();
+
                 //on fait apparaitre un bonus toutes les 2 secondes
                 if(iteration % 120 == 0) {
                     listeBonus.add(new Bonus());
@@ -179,11 +182,18 @@ public class Principal extends Canvas implements KeyListener {
 
     }
 
+    // on ecoute si les fleches sont cliquées et on appele a oiseau
     @Override
     public void keyPressed(KeyEvent e) {
-
+        if(e.getKeyCode() == KeyEvent.VK_RIGHT){
+            oiseau.allerDroite();
+        }
+        if(e.getKeyCode() == KeyEvent.VK_LEFT){
+            oiseau.allerGauche();
+        }
     }
 
+    // key release pour stopper oiseau
     @Override
     public void keyReleased(KeyEvent e) {
         if(e.getKeyCode() == KeyEvent.VK_SPACE) {
@@ -193,6 +203,9 @@ public class Principal extends Canvas implements KeyListener {
             } else {
                 oiseau.saut();
             }
+        }
+        if(e.getKeyCode() == KeyEvent.VK_LEFT || e.getKeyCode() == KeyEvent.VK_RIGHT){
+            oiseau.stopperX();
         }
     }
 }

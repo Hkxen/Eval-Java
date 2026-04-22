@@ -9,6 +9,8 @@ public class Oiseau extends Sprite{
 
     protected float gravite = 1.0f;
 
+    protected int vitesseX = 0;
+
     public Oiseau() {
         largeur = 50;
     }
@@ -16,6 +18,7 @@ public class Oiseau extends Sprite{
     public void deplacement(){
         this.y += gravite;
         this.gravite += 0.2;
+        this.x += vitesseX;
     }
 
     public void dessiner(Graphics2D dessin){
@@ -35,5 +38,19 @@ public class Oiseau extends Sprite{
 
     public void setGravite(float gravite) {
         this.gravite = gravite;
+    }
+
+    // partie deplacement de oiseau
+
+    public void allerDroite(){
+        vitesseX = 4;
+    }
+
+    public void allerGauche(){
+        vitesseX = -4;
+    }
+
+    public void stopperX(){
+        vitesseX = 0;
     }
 }
