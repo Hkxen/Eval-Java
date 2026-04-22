@@ -185,6 +185,13 @@ public class Principal extends Canvas implements KeyListener, MouseListener {
                     if(p.getX() > LARGEUR){
                         projectilesHorsEcran.add(p);
                     }
+                    // collision du projectile avec tuyau
+                    if (tuyau.testCollision(p)) {
+                        projectilesHorsEcran.add(p);
+                        if(tuyau.recevoirCoup()) {
+                            tuyau.setX(-tuyau.getLargeur()); //negatif pour pousser hors ecran
+                        }
+                    }
                 }
                 listeProjectiles.removeAll(projectilesHorsEcran);
 

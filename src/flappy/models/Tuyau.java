@@ -11,9 +11,15 @@ public class Tuyau extends Sprite{
     protected int marge = 50;
     protected int vitesse = 4;
     protected Color couleur = Color.GREEN;
+    private int vie = 3;
 
     public Tuyau(){
         largeur = 100;
+    }
+
+    public boolean recevoirCoup(){
+        vie --;
+        return vie <= 0;
     }
 
     public void deplacement(){
@@ -22,10 +28,15 @@ public class Tuyau extends Sprite{
         if(x < -largeur) {
             x = Principal.LARGEUR;
             y = Utils.aleatoire(marge + ecartement, Principal.HAUTEUR - marge);
+            // reset vie
+            vie = 3;
+            couleur = Color.GREEN;
         }
     }
 
     public void dessiner(Graphics2D dessin){
+        if(vie == 2) couleur = Color.YELLOW;
+        if(vie == 1) couleur = Color.RED;
         dessin.setColor(couleur);
         dessin.fillRect(x,y, largeur, Principal.HAUTEUR);
         dessin.fillRect(x,y-ecartement-Principal.HAUTEUR, largeur, Principal.HAUTEUR);
