@@ -2,14 +2,14 @@ package flappy.models;
 
 import java.awt.*;
 
-public class PopupTexte {
+public class BonusTexte {
 
     private int x;
     private int y;
     private int duree;
     private String texte;
 
-    public PopupTexte(int x, int y, Strng texte){
+    public BonusTexte(int x, int y, String texte){
         this.x = x;
         this.y = y;
         this.texte = texte;
@@ -17,7 +17,7 @@ public class PopupTexte {
     }
 
     public void dessiner(Graphics2D dessin){
-        dessin.setColor(Color.WHITE)
+        dessin.setColor(Color.WHITE);
         dessin.setFont(new Font("Arial", Font.BOLD, 20));
         dessin.drawString(texte, x, y);
         duree--;

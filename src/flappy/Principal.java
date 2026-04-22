@@ -5,6 +5,7 @@ import flappy.models.Nuage;
 import flappy.models.Oiseau;
 import flappy.models.Tuyau;
 import flappy.utils.Utils;
+import flappy.models.BonusTexte;
 
 import javax.swing.*;
 import java.awt.*;
@@ -22,6 +23,9 @@ public class Principal extends Canvas implements KeyListener {
     private Tuyau tuyau;
     private Nuage[] nuages = new Nuage[10];
     private ArrayList<Bonus> listeBonus = new ArrayList<>();
+    
+    //texte pour le bonus
+    private ArrayList<BonusTexte> listePopups = new ArrayList<>();
 
     private boolean pause = false;
     private int score = 0;
@@ -78,6 +82,10 @@ public class Principal extends Canvas implements KeyListener {
 
         score = 0;
 
+        //on clear la liste bonus et popupsTermines
+        listeBonus.clear();
+        listePopups.clear();
+
         for(Nuage nuage : nuages) {
             nuage.setX(Utils.aleatoire(0, LARGEUR));
             nuage.setY(Utils.aleatoire(0, HAUTEUR - 200));
@@ -112,9 +120,6 @@ public class Principal extends Canvas implements KeyListener {
 
                 //---- bonus ----
 
-                //texte pour le bonus
-                private ArrayList<PopupTexte> listePopups = new ArrayList<>();
-
                 //on fait apparaitre un bonus toutes les 2 secondes
                 if(iteration % 120 == 0) {
                     listeBonus.add(new Bonus());
@@ -128,16 +133,28 @@ public class Principal extends Canvas implements KeyListener {
                     bonus.deplacement();
                     bonus.dessiner(dessin);
 
+                    // ajoute texte bonus +200
                     if(oiseau.testCollision(bonus)) {
-                        score+=100;
+                        score+= 200;
+                        listePopups.add(new BonusTexte(bonus.getX(), bonus.getY(), "+ 200"));
                         bonusTouche.add(bonus);
                     }
                 }
 
-                //on supprime tous les bonus touche
+                //on supprime tous les bonus touche et le message bonus
                 for(Bonus bonus : bonusTouche) {
                     listeBonus.remove(bonus);
                 }
+
+                ArrayList<BonusTexte> popupsTermines = new ArrayList<>();
+                for(BonusTexte popup : listePopups) {
+                    popup.dessiner(dessin);
+                    if(popup.estTermine()) { 
+                        popupsTermines.add(popup);
+                    }
+                }
+
+                listePopups.removeAll(popupsTermines);
 
                 //---- oiseau ----
 
