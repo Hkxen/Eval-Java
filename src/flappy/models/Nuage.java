@@ -6,8 +6,9 @@ import java.awt.*;
 
 public class Nuage extends Sprite {
 
-    protected int largeur;
-    protected int vitesse = 2;
+    public Nuage(){
+        vitesse = 2;
+    }
 
     @Override
     public void dessiner(Graphics2D dessin) {
@@ -30,13 +31,5 @@ public class Nuage extends Sprite {
 
     public void setLargeur(int largeur) {
         this.largeur = largeur;
-    }
-
-    public int getVitesse() {
-        return vitesse;
-    }
-
-    public void setVitesse(int vitesse) {
-        this.vitesse = vitesse;
     }
 }

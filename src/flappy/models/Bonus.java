@@ -9,6 +9,7 @@ public class Bonus extends Sprite {
 
     public Bonus() {
         largeur = 25;
+        vitesse = 6;
         x = Principal.LARGEUR;
         y = Utils.aleatoire(25, Principal.HAUTEUR - 25);
     }
@@ -21,6 +22,6 @@ public class Bonus extends Sprite {
 
     @Override
     public void deplacement() {
-        x -= 6;
+        x -= vitesse;
     }
 }

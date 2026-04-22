@@ -7,6 +7,8 @@ public abstract class Sprite {
     protected int x;
     protected int y;
     protected int largeur;
+    protected int vitesse = 0;
+    protected Color couleur = Color.WHITE;
 
     public abstract void dessiner(Graphics2D dessin);
     public abstract void deplacement();
