@@ -6,14 +6,17 @@ import flappy.models.Oiseau;
 import flappy.models.Tuyau;
 import flappy.utils.Utils;
 import flappy.models.BonusTexte;
+import flappy.models.Projectile;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.ArrayList;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 
-public class Principal extends Canvas implements KeyListener {
+public class Principal extends Canvas implements KeyListener, MouseListener {
 
     public static final int LARGEUR = 800;
     public static final int HAUTEUR = 600;
@@ -26,6 +29,10 @@ public class Principal extends Canvas implements KeyListener {
     
     //texte pour le bonus
     private ArrayList<BonusTexte> listePopups = new ArrayList<>();
+
+    //champs projectiles
+    private ArrayList<Projectile> listeProjectiles = new ArrayList<>();
+    private int cooldownTir = 0;
 
     private boolean pause = false;
     private int score = 0;
@@ -42,6 +49,9 @@ public class Principal extends Canvas implements KeyListener {
         //addEventListener("click", () => console.log("coucou") )
         fenetre.addKeyListener(this);
 
+        // ecouteur pour projectiles
+        fenetre.addMouseListener(this);
+        this.addMouseListener(this);
 
         JPanel panel = new JPanel();
         panel.add(this);
@@ -85,6 +95,10 @@ public class Principal extends Canvas implements KeyListener {
         //on clear la liste bonus et popupsTermines
         listeBonus.clear();
         listePopups.clear();
+
+        //on clear les projectiles
+        listeProjectiles.clear();
+        cooldownTir = 0;
 
         for(Nuage nuage : nuages) {
             nuage.setX(Utils.aleatoire(0, LARGEUR));
@@ -161,6 +175,19 @@ public class Principal extends Canvas implements KeyListener {
                 oiseau.deplacement();
                 oiseau.dessiner(dessin);
 
+                //---- projectiles -----
+                if(cooldownTir > 0 ) cooldownTir--;
+
+                ArrayList<Projectile> projectilesHorsEcran = new ArrayList<>();
+                for(Projectile p : listeProjectiles) {
+                    p.deplacement();
+                    p.dessiner(dessin);
+                    if(p.getX() > LARGEUR){
+                        projectilesHorsEcran.add(p);
+                    }
+                }
+                listeProjectiles.removeAll(projectilesHorsEcran);
+
                 //---- tuyau ----
 
                 tuyau.deplacement();
@@ -225,4 +252,18 @@ public class Principal extends Canvas implements KeyListener {
             oiseau.stopperX();
         }
     }
+
+    // on ajoute mouse listener pour le projectiles, cd en fps
+    @Override
+    public void mouseClicked(MouseEvent e) {
+        if(!pause && cooldownTir == 0){
+            listeProjectiles.add(new Projectile(oiseau.getX(), oiseau.getY()));
+            cooldownTir = 30; 
+        }
+    }
+
+    @Override public void mousePressed(MouseEvent e) {}
+    @Override public void mouseReleased(MouseEvent e) {}
+    @Override public void mouseEntered(MouseEvent e) {}
+    @Override public void mouseExited(MouseEvent e) {}
 }
